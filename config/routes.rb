@@ -35,8 +35,9 @@ Rails.application.routes.draw do
   resource :session
   resources :passwords, param: :token
 
-  get '/signup', to: 'users#new', as: :signup
-  post '/signup', to: 'users#create'
+  # Signup disabled to stop bot registrations. Uncomment (and the link in sessions/new) to re-enable.
+  # get '/signup', to: 'users#new', as: :signup
+  # post '/signup', to: 'users#create'
 
   resources :users, only: [:edit, :update]
   resources :api_tokens, only: %i[index new create destroy]
